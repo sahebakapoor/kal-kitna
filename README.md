@@ -7,6 +7,8 @@
 **Try it live:** https://kal-kitna.onrender.com
 (It runs on a free plan, so the first visit after a quiet spell can take about a minute to wake up.)
 
+**Pitch deck:** [docs/deck/kal-kitna-pitch-deck.pdf](docs/deck/kal-kitna-pitch-deck.pdf)
+
 [![CI](https://github.com/sahebakapoor/kal-kitna/actions/workflows/ci.yml/badge.svg)](https://github.com/sahebakapoor/kal-kitna/actions/workflows/ci.yml)
 
 ---
