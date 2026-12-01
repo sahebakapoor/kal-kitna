@@ -65,7 +65,7 @@ uv run uvicorn kal_kitna.api:create_app --factory --reload
 
 Then open http://127.0.0.1:8000. To run only the licence-safe demo data, set `KAL_KITNA_BUNDLE=models/demo` before starting the server. Run the tests with `uv run pytest`.
 
-More detail is in [docs/PRODUCT.md](docs/PRODUCT.md) (why this exists), [docs/API.md](docs/API.md) (how to call it) and [docs/BUILD_LOG.md](docs/BUILD_LOG.md) (how it was built, step by step).
+More detail is in [docs/PRODUCT.md](docs/PRODUCT.md) (why this exists), [docs/API.md](docs/API.md) (how to call it), [docs/BUILD_LOG.md](docs/BUILD_LOG.md) (how it was built, step by step), [docs/SECURITY.md](docs/SECURITY.md) (how it would be kept secure) and [docs/BUILD_YOUR_OWN.md](docs/BUILD_YOUR_OWN.md) (build a mini version yourself in an afternoon).
 
 ## What it can't do yet
 
