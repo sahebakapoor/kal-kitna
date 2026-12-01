@@ -71,6 +71,6 @@ More detail is in [docs/PRODUCT.md](docs/PRODUCT.md) (why this exists), [docs/AP
 
 - It learned from Ecuadorian grocery data. No public daily sales data exists for Indian kirana shops, so a real rollout would retrain on a shop's own records.
 - Prices in the app are placeholders. Each shop would enter its own.
-- It only plans for tomorrow, so it isn't built for items that last several days.
+- It only plans for a day or two ahead, so it isn't built for items that last several days or longer.
 - Drift monitoring (spotting when new data stops looking like the training data) is designed but not switched on yet.
 - No accounts: plans are saved on your own device.
