@@ -1,7 +1,7 @@
 [project]
 name = "kal-kitna"
 version = "0.1.0"
-description = "Add your description here"
+description = "Forecasts tomorrow's demand for perishable groceries and recommends how much a small shop should order."
 readme = "README.md"
 authors = [
     { name = "Saheba Kaur Kapoor", email = "sahebakapoor02@gmail.com" }

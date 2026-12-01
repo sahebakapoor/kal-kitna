@@ -67,7 +67,9 @@ def harden(app: FastAPI) -> FastAPI:
     app.add_middleware(MaxBodySize, max_bytes=16_384)
     add_rate_limit(app, per_minute=120)
     add_cors(app)
-    add_security_headers(app)  # added last, so it is outermost and every response gets the headers
+    add_security_headers(
+        app
+    )  # added last, so it is outermost and every response gets the headers
     return app
 ```
 
@@ -523,7 +525,9 @@ def require_role(role: str):
 Wiring it into the real routes would look like this:
 
 ```python
-@app.get("/forecast", response_model=Recommendation, dependencies=[Depends(store_guard)])
+@app.get(
+    "/forecast", response_model=Recommendation, dependencies=[Depends(store_guard)]
+)
 def forecast(store_nbr: Annotated[int, Query(gt=0)], family: str, date: Date): ...
 
 
@@ -632,8 +636,12 @@ def verify_signature(app_secret: str, raw_body: bytes, header: str | None) -> bo
 ```python
 @app.post("/webhook")
 async def webhook(request: Request):
-    raw = await request.body()  # the signature covers the raw bytes, so check before parsing
-    if not verify_signature(APP_SECRET, raw, request.headers.get("x-hub-signature-256")):
+    raw = (
+        await request.body()
+    )  # the signature covers the raw bytes, so check before parsing
+    if not verify_signature(
+        APP_SECRET, raw, request.headers.get("x-hub-signature-256")
+    ):
         raise HTTPException(status_code=403, detail="Bad signature")
     ...
 ```

@@ -84,7 +84,7 @@ def build_report(test: pd.DataFrame, params: dict) -> dict:
         "window": {
             "start": str(test["date"].min().date()),
             "end": str(test["date"].max().date()),
-            "rows": int(len(test)),
+            "rows": len(test),
             "stores": int(store.nunique()),
             "families": int(family.nunique()),
         },
