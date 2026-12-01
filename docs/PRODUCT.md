@@ -1,45 +1,33 @@
-# Kal Kitna: Product One-Pager
+# Kal Kitna: what it is and why
 
 *"Kal kitna?" means "how much tomorrow?"*
 
-## Problem
-Every evening, small grocery stores guess how much perishable stock to
-order for tomorrow. Guess high and paneer, milk, and bread go in the
-bin. Guess low and customers walk to the next shop. The guess is
-usually gut feel plus "same as last week."
+## The problem
+Every evening, small grocery shops guess how much perishable stock to order for tomorrow. Guess too high and the milk, paneer and bread go in the bin. Guess too low and customers walk to the next shop. The guess is usually gut feeling plus "same as last week", and nobody sees what the wrong guesses cost.
 
-## User
-The owner or ops person at a small store (or a chain of them) who
-places tomorrow's order for perishables.
+## Who it's for
+The owner, or whoever places tomorrow's order, at a small shop or a small chain.
 
 ## What it does
-Forecasts tomorrow's demand per product, then recommends how much to
-order based on what waste costs versus what a missed sale costs. It
-shows the decision on a phone-friendly bar: run out, sweet spot,
-or waste.
+It predicts tomorrow's demand for each product, then recommends how much to order. The recommendation weighs what spoilage costs against what a missed sale costs, using the shop's own prices. In the app, the answer shows up as a simple bar: run out, sweet spot, or waste.
 
 ## Why I care
-[YOUR LINE. One honest sentence.]
+Wasted perishables aren't only a problem for small shops, but the loss there is big. It isn't just the food that goes bad because of a simple miscalculation. It's also real money lost.
 
-## How success is measured
-- Forecast beats the naive "same day last week" baseline on held-out
-  weeks (WAPE)
-- Recommended orders cut simulated waste in rupees versus the naive
-  order, without blowing up stockouts
-- API p95 latency under 200 ms
-- Drift monitoring flags festival and holiday periods before
-  forecast error spikes go unnoticed
+One person can only do so much by being more aware. For an organisation, whether it's a kirana shop or a supermarket, measuring things is what makes the difference. I wanted to build something that puts numbers on the problem, so that the ordering decision stops being a guess.
 
-## Assumptions
-Training data is real grocery sales from Ecuador (Corporación
-Favorita, via Kaggle). Cost and price per item are assumptions the
-user can change. Festivals break forecasts everywhere; the method
-transfers, the exact numbers don't.
+## How I check that it works
+| What I wanted | What happened |
+|---|---|
+| Beat the "same day last week" rule on weeks the model had never seen | Yes. Error dropped from 13.4 to 8.9 per 100 units sold, about 33.5% lower |
+| Cut simulated waste without causing lots of empty shelves | Yes. Waste fell 65.5% and total cost of mistakes fell 41.5%. Shelves were slightly emptier (fill rate 94.1% to 93.4%), on purpose |
+| Answer quickly | Yes. Median 24.9 ms, 95% of requests under 29.2 ms (measured on a laptop, without network time) |
+| Warn when the data starts to drift, for example around festivals | Designed (a drift score per feature plus a retraining rule), but not switched on yet |
 
-## Non-goals (v1)
-No live store integration, no automatic ordering, no multi-day
-ordering for items with longer shelf life.
+## What we assume
+The training data is real grocery sales from Ecuador (Corporación Favorita, via Kaggle). The cost and price of each item are assumptions that the shop can change. Festivals disrupt demand everywhere, so the method carries over to India, but the exact numbers wouldn't.
 
-API latency (/forecast, in-process, 300 random requests, my laptop): p50 ___ ms, p95 ___ ms. Target p95 < 200 ms: met / not met.
-
-| API p95 latency < 200 ms | p95 ___ ms (in-process, 300 requests) | ___ |
+## What it doesn't try to do (version 1)
+- Connect to a live shop's systems
+- Place orders automatically
+- Plan several days ahead for items that keep longer
