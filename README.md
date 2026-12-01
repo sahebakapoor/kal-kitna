@@ -74,7 +74,3 @@ More detail is in [docs/PRODUCT.md](docs/PRODUCT.md) (why this exists), [docs/AP
 - It only plans for tomorrow, so it isn't built for items that last several days.
 - Drift monitoring (spotting when new data stops looking like the training data) is designed but not switched on yet.
 - No accounts: plans are saved on your own device.
-
-## Built with AI help
-
-This started as a learning project, and I built it with a lot of help from AI tools. I've worked through the design and I can explain the choices in it.
